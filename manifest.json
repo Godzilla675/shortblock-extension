@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "ShortBlock",
+  "version": "1.0.0",
+  "description": "Block short-form video content on social media platforms",
+  "permissions": ["storage", "tabs", "alarms"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://youtube.com/*",
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*",
+        "*://music.youtube.com/*",
+        "*://instagram.com/*",
+        "*://www.instagram.com/*",
+        "*://facebook.com/*",
+        "*://www.facebook.com/*",
+        "*://m.facebook.com/*",
+        "*://web.facebook.com/*",
+        "*://fb.watch/*",
+        "*://tiktok.com/*",
+        "*://www.tiktok.com/*",
+        "*://twitter.com/*",
+        "*://x.com/*",
+        "*://mobile.twitter.com/*",
+        "*://mobile.x.com/*",
+        "*://snapchat.com/*",
+        "*://www.snapchat.com/*",
+        "*://web.snapchat.com/*",
+        "*://story.snapchat.com/*",
+        "*://reddit.com/*",
+        "*://www.reddit.com/*",
+        "*://old.reddit.com/*",
+        "*://new.reddit.com/*",
+        "*://linkedin.com/*",
+        "*://www.linkedin.com/*",
+        "*://pinterest.com/*",
+        "*://www.pinterest.com/*",
+        "*://twitch.tv/*",
+        "*://www.twitch.tv/*",
+        "*://clips.twitch.tv/*",
+        "*://m.twitch.tv/*"
+      ],
+      "js": ["content/blocker.js"],
+      "css": ["content/styles.css"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

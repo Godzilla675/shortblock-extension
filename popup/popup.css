@@ -1,0 +1,358 @@
+/* -- Base ------------------------------------------------ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 340px;
+  background: #1e1e1e;
+  color: #e0e0e0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -- Container ------------------------------------------- */
+.popup-container {
+  display: flex;
+  flex-direction: column;
+  max-height: 520px;
+}
+
+/* -- Header ---------------------------------------------- */
+.header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  flex-shrink: 0;
+  display: block;
+}
+
+.header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* -- Stats ----------------------------------------------- */
+.stats-section {
+  padding: 12px 20px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.stat-card {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.stat-number {
+  font-size: 24px;
+  font-weight: 700;
+  color: #e94560;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #aaa;
+  font-weight: 500;
+}
+
+/* -- Section title --------------------------------------- */
+.section-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: #898989;
+  padding: 10px 20px 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -- Focus mode -------------------------------------------- */
+.focus-section {
+  border-bottom: 1px solid #2a2a2a;
+  padding-bottom: 10px;
+}
+
+.focus-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+}
+
+.focus-minutes-input {
+  width: 74px;
+  padding: 7px 8px;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  background: #252525;
+  color: #e0e0e0;
+  font-size: 12px;
+}
+
+.focus-minutes-input:focus-visible {
+  outline: 2px solid #ff6b81;
+  outline-offset: 1px;
+}
+
+.focus-unit {
+  font-size: 11px;
+  color: #888;
+  margin-right: 4px;
+}
+
+.btn-focus-start {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #e94560;
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.btn-focus-start:hover {
+  background: #ff5a75;
+}
+
+.btn-focus-start:disabled {
+  background: #3a3a3a;
+  color: #777;
+}
+
+.focus-status {
+  min-height: 16px;
+  padding: 6px 20px 0;
+  font-size: 11px;
+  color: #8f8f8f;
+}
+
+.focus-status.is-active {
+  color: #e94560;
+}
+
+/* -- Platforms section ----------------------------------- */
+.platforms-section {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* -- Platform list --------------------------------------- */
+.platform-list {
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+.platform-list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.platform-list::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+.platform-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 20px;
+  transition: background 0.15s;
+}
+
+.platform-item:hover {
+  background: #252525;
+}
+
+.platform-item:focus-within {
+  background: #282828;
+}
+
+.platform-item + .platform-item {
+  border-top: 1px solid #2a2a2a;
+}
+
+.platform-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.platform-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.platform-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.platform-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e0e0e0;
+}
+
+.platform-count {
+  font-size: 11px;
+  color: #8a8a8a;
+}
+
+/* -- Toggle switch --------------------------------------- */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #3a3a3a;
+  border-radius: 20px;
+  transition: background 0.2s;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  background: #999;
+  border-radius: 50%;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.toggle input:checked + .toggle-slider {
+  background: #e94560;
+}
+
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+.toggle input:focus-visible + .toggle-slider {
+  outline: 2px solid #ff6b81;
+  outline-offset: 2px;
+}
+
+.toggle input:disabled + .toggle-slider {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* -- Action buttons -------------------------------------- */
+.actions-section {
+  display: flex;
+  gap: 1px;
+  border-top: 1px solid #2a2a2a;
+  flex-shrink: 0;
+}
+
+.btn {
+  flex: 1;
+  padding: 11px 0;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #999;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  background: #252525;
+  color: #e0e0e0;
+}
+
+.btn:active {
+  background: #2a2a2a;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ff6b81;
+  outline-offset: -2px;
+}
+
+.btn:disabled {
+  color: #666;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover,
+.btn:disabled:active {
+  background: transparent;
+  color: #666;
+}
+
+.btn-block-all {
+  color: #e94560;
+  border-right: 1px solid #2a2a2a;
+}
+
+.btn-block-all:hover {
+  color: #ff5a75;
+}
+
+/* -- Footer ---------------------------------------------- */
+.footer {
+  text-align: center;
+  font-size: 10px;
+  color: #666;
+  padding: 8px 0;
+  border-top: 1px solid #2a2a2a;
+  flex-shrink: 0;
+}

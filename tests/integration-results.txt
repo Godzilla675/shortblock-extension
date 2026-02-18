@@ -1,0 +1,180 @@
+
+═══ 1. Manifest Validation ═══
+  ✅ PASS: manifest.json is valid JSON
+  ✅ PASS: manifest_version is 3
+  ✅ PASS: name field present
+  ✅ PASS: version field present
+  ✅ PASS: description field present
+  ✅ PASS: action field present
+  ✅ PASS: background field present
+  ✅ PASS: service_worker points to background.js
+  ✅ PASS: content_scripts is an array
+  ✅ PASS: at least one content script entry
+  ✅ PASS: content_scripts matches cover youtube (youtube.com)
+  ✅ PASS: content_scripts matches cover instagram (instagram.com)
+  ✅ PASS: content_scripts matches cover facebook (facebook.com)
+  ✅ PASS: content_scripts matches cover tiktok (tiktok.com)
+  ✅ PASS: content_scripts matches cover twitter (twitter.com, x.com)
+  ✅ PASS: content_scripts matches cover snapchat (snapchat.com)
+  ✅ PASS: content_scripts matches cover reddit (reddit.com)
+  ✅ PASS: content_scripts matches cover linkedin (linkedin.com)
+  ✅ PASS: content_scripts matches cover pinterest (pinterest.com)
+  ✅ PASS: content_scripts matches cover twitch (twitch.tv)
+  ✅ PASS: referenced file exists: background.js
+  ✅ PASS: referenced file exists: content/blocker.js
+  ✅ PASS: referenced file exists: content/styles.css
+  ✅ PASS: referenced file exists: popup/popup.html
+  ✅ PASS: referenced file exists: icons/icon16.png
+  ✅ PASS: referenced file exists: icons/icon48.png
+  ✅ PASS: referenced file exists: icons/icon128.png
+  ✅ PASS: permissions is an array
+  ✅ PASS: has required permission: storage
+  ✅ PASS: does not have dangerous permission: <all_urls>
+  ✅ PASS: does not have dangerous permission: webRequest
+  ✅ PASS: does not have dangerous permission: webRequestBlocking
+  ✅ PASS: does not have dangerous permission: debugger
+  ✅ PASS: does not have dangerous permission: management
+
+═══ 2. Content Script + Platform Config Integration ═══
+  ✅ PASS: blocker.js PLATFORM_CONFIGS has 10 platforms (found 10)
+  ✅ PASS: background.js PLATFORMS has 10 entries (found 10)
+  ✅ PASS: PLATFORM_CONFIGS includes "youtube"
+  ✅ PASS: background.js PLATFORMS includes "youtube"
+  ✅ PASS: PLATFORM_CONFIGS includes "instagram"
+  ✅ PASS: background.js PLATFORMS includes "instagram"
+  ✅ PASS: PLATFORM_CONFIGS includes "facebook"
+  ✅ PASS: background.js PLATFORMS includes "facebook"
+  ✅ PASS: PLATFORM_CONFIGS includes "tiktok"
+  ✅ PASS: background.js PLATFORMS includes "tiktok"
+  ✅ PASS: PLATFORM_CONFIGS includes "twitter"
+  ✅ PASS: background.js PLATFORMS includes "twitter"
+  ✅ PASS: PLATFORM_CONFIGS includes "snapchat"
+  ✅ PASS: background.js PLATFORMS includes "snapchat"
+  ✅ PASS: PLATFORM_CONFIGS includes "reddit"
+  ✅ PASS: background.js PLATFORMS includes "reddit"
+  ✅ PASS: PLATFORM_CONFIGS includes "linkedin"
+  ✅ PASS: background.js PLATFORMS includes "linkedin"
+  ✅ PASS: PLATFORM_CONFIGS includes "pinterest"
+  ✅ PASS: background.js PLATFORMS includes "pinterest"
+  ✅ PASS: PLATFORM_CONFIGS includes "twitch"
+  ✅ PASS: background.js PLATFORMS includes "twitch"
+  ✅ PASS: blocker.js youtube has hosts defined
+  ✅ PASS: blocker.js instagram has hosts defined
+  ✅ PASS: blocker.js facebook has hosts defined
+  ✅ PASS: blocker.js tiktok has hosts defined
+  ✅ PASS: blocker.js twitter has hosts defined
+  ✅ PASS: blocker.js snapchat has hosts defined
+  ✅ PASS: blocker.js reddit has hosts defined
+  ✅ PASS: blocker.js linkedin has hosts defined
+  ✅ PASS: blocker.js pinterest has hosts defined
+  ✅ PASS: blocker.js twitch has hosts defined
+  ✅ PASS: popup.js uses platform_ storage key prefix
+  ✅ PASS: blocker.js uses platform_ storage key prefix
+  ✅ PASS: background.js uses platform_ storage key prefix
+  ✅ PASS: popup.js uses blocked_count_ storage key prefix
+  ✅ PASS: background.js uses blocked_count_ storage key prefix
+  ✅ PASS: popup.js references blocked_count_total
+  ✅ PASS: background.js references blocked_count_total
+
+═══ 3. Popup HTML + JS Integration ═══
+  ✅ PASS: popup.html references popup.js
+  ✅ PASS: popup.html references popup.css
+  ✅ PASS: popup/popup.css exists on disk
+  ✅ PASS: popup.html has toggle element for youtube
+  ✅ PASS: popup.html has count element for youtube
+  ✅ PASS: popup.html has toggle element for instagram
+  ✅ PASS: popup.html has count element for instagram
+  ✅ PASS: popup.html has toggle element for facebook
+  ✅ PASS: popup.html has count element for facebook
+  ✅ PASS: popup.html has toggle element for tiktok
+  ✅ PASS: popup.html has count element for tiktok
+  ✅ PASS: popup.html has toggle element for twitter
+  ✅ PASS: popup.html has count element for twitter
+  ✅ PASS: popup.html has toggle element for snapchat
+  ✅ PASS: popup.html has count element for snapchat
+  ✅ PASS: popup.html has toggle element for reddit
+  ✅ PASS: popup.html has count element for reddit
+  ✅ PASS: popup.html has toggle element for linkedin
+  ✅ PASS: popup.html has count element for linkedin
+  ✅ PASS: popup.html has toggle element for pinterest
+  ✅ PASS: popup.html has count element for pinterest
+  ✅ PASS: popup.html has toggle element for twitch
+  ✅ PASS: popup.html has count element for twitch
+  ✅ PASS: popup.html has total-blocked element
+  ✅ PASS: popup.html has btn-block-all button
+  ✅ PASS: popup.html has btn-unblock-all button
+  ✅ PASS: popup.js PLATFORMS has 10 entries (found 10)
+  ✅ PASS: popup.js platform "youtube" has matching toggle in HTML
+  ✅ PASS: popup.js platform "instagram" has matching toggle in HTML
+  ✅ PASS: popup.js platform "facebook" has matching toggle in HTML
+  ✅ PASS: popup.js platform "tiktok" has matching toggle in HTML
+  ✅ PASS: popup.js platform "twitter" has matching toggle in HTML
+  ✅ PASS: popup.js platform "snapchat" has matching toggle in HTML
+  ✅ PASS: popup.js platform "reddit" has matching toggle in HTML
+  ✅ PASS: popup.js platform "linkedin" has matching toggle in HTML
+  ✅ PASS: popup.js platform "pinterest" has matching toggle in HTML
+  ✅ PASS: popup.js platform "twitch" has matching toggle in HTML
+  ✅ PASS: popup.html has data-platform="youtube" attribute
+  ✅ PASS: popup.html has data-platform="instagram" attribute
+  ✅ PASS: popup.html has data-platform="facebook" attribute
+  ✅ PASS: popup.html has data-platform="tiktok" attribute
+  ✅ PASS: popup.html has data-platform="twitter" attribute
+  ✅ PASS: popup.html has data-platform="snapchat" attribute
+  ✅ PASS: popup.html has data-platform="reddit" attribute
+  ✅ PASS: popup.html has data-platform="linkedin" attribute
+  ✅ PASS: popup.html has data-platform="pinterest" attribute
+  ✅ PASS: popup.html has data-platform="twitch" attribute
+
+═══ 4. Message Format Consistency ═══
+  [info] blocker.js sends: ["SHORTBLOCK_COUNT"]
+  [info] popup.js sends: ["PLATFORM_TOGGLE","ALL_PLATFORMS_TOGGLE"]
+  [info] background.js handles: ["updateBadge","getSettings","settingsChanged"]
+  ✅ PASS: blocker.js sends at least one message type
+  ✅ PASS: popup.js sends at least one message type
+  ✅ PASS: background.js handles at least one message type
+  ✅ PASS: blocker.js sends SHORTBLOCK_COUNT message
+  ✅ PASS: popup.js sends PLATFORM_TOGGLE message
+  ✅ PASS: popup.js sends ALL_PLATFORMS_TOGGLE message
+  ✅ PASS: background.js handles updateBadge message
+  ✅ PASS: background.js handles getSettings message
+  ✅ PASS: background.js handles settingsChanged message
+  ⚠️  WARNING: blocker.js sends "SHORTBLOCK_COUNT" but background.js handles "updateBadge" – potential message type mismatch
+  ✅ PASS: blocker.js badge message includes count field
+  ✅ PASS: background.js reads message.count from badge message
+  ✅ PASS: popup.js messages include platform and enabled fields
+
+═══ 5. File Structure Validation ═══
+  ✅ PASS: manifest.json exists
+  ✅ PASS: background.js exists
+  ✅ PASS: content/blocker.js exists
+  ✅ PASS: content/styles.css exists
+  ✅ PASS: popup/popup.html exists
+  ✅ PASS: popup/popup.js exists
+  ✅ PASS: popup/popup.css exists
+  ✅ PASS: content/platforms/youtube.js exists
+  ✅ PASS: content/platforms/instagram.js exists
+  ✅ PASS: content/platforms/facebook.js exists
+  ✅ PASS: content/platforms/tiktok.js exists
+  ✅ PASS: content/platforms/twitter.js exists
+  ✅ PASS: content/platforms/snapchat.js exists
+  ✅ PASS: content/platforms/reddit.js exists
+  ✅ PASS: content/platforms/linkedin.js exists
+  ✅ PASS: content/platforms/pinterest.js exists
+  ✅ PASS: content/platforms/twitch.js exists
+  ✅ PASS: icons/icon16.png exists
+  ✅ PASS: icons/icon48.png exists
+  ✅ PASS: icons/icon128.png exists
+  ✅ PASS: platform reference file exists for blocker config: youtube
+  ✅ PASS: platform reference file exists for blocker config: instagram
+  ✅ PASS: platform reference file exists for blocker config: facebook
+  ✅ PASS: platform reference file exists for blocker config: tiktok
+  ✅ PASS: platform reference file exists for blocker config: twitter
+  ✅ PASS: platform reference file exists for blocker config: snapchat
+  ✅ PASS: platform reference file exists for blocker config: reddit
+  ✅ PASS: platform reference file exists for blocker config: linkedin
+  ✅ PASS: platform reference file exists for blocker config: pinterest
+  ✅ PASS: platform reference file exists for blocker config: twitch
+
+═══ SUMMARY ═══
+  Total: 162  |  Passed: 162  |  Failed: 0
+
