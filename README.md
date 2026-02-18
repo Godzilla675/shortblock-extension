@@ -1,164 +1,108 @@
-# 🛡️ ShortBlock
+# ShortBlock
 
-**Take back your attention.** ShortBlock is a Chromium browser extension that blocks short-form video content (Shorts, Reels, Clips, etc.) across all major social media platforms.
+Short-form video is designed to keep you scrolling. YouTube Shorts, Instagram Reels, TikTok, Reddit's video feed — they're all engineered to eat your time and melt your attention span. ShortBlock removes that content from your browser so you can actually focus on what you opened the tab to do in the first place.
 
-## ✨ Features
+It's a simple Chrome extension. Install it, and the brainrot disappears.
 
-- **Block short-form videos** — hides Shorts, Reels, Clips, and other addictive short-form content from feeds, sidebars, search results, and navigation menus.
-- **Full-page blocking** — navigating directly to a short-form URL (e.g. `youtube.com/shorts/...`) shows a polished "Content Blocked" overlay instead.
-- **Per-platform toggles** — enable or disable blocking for each platform independently.
-- **Block All / Unblock All** — one-click bulk control from the popup.
-- **Live blocked count** — badge counter and per-platform stats show how much content has been blocked.
-- **Smooth animations** — elements fade out gracefully instead of disappearing abruptly, preventing layout shifts.
-- **SPA-aware** — detects client-side navigation on single-page apps so dynamically loaded content is always caught.
-- **Zero permissions abuse** — only requests `storage`, `tabs`, and `alarms` (used only to end Focus Mode timers reliably). No data collection, no analytics.
+## What it does
 
-## 🌐 Supported Platforms
+- Hides Shorts, Reels, Clips, and other short-form video content from feeds, sidebars, and search results
+- Blocks direct navigation to short-form URLs (like `youtube.com/shorts/...`) with a "Content Blocked" page
+- Lets you toggle blocking per platform — keep YouTube blocked but leave Instagram alone, or vice versa
+- Shows a counter of how many elements it's blocked so you can see how much garbage you're not seeing
+- Has a Focus Mode timer (1–180 min) that locks everything on so you can't talk yourself out of it mid-session
+- Doesn't collect any data, doesn't phone home, doesn't do anything creepy
 
-| Platform       | Content Blocked                    |
-|----------------|------------------------------------|
-| YouTube        | Shorts                             |
-| Instagram      | Reels                              |
-| Facebook       | Reels, Watch                       |
-| TikTok         | Entire site (all short-form)       |
-| Twitter / X    | Immersive video viewer             |
-| Snapchat       | Spotlight, Discover                |
-| Reddit         | Watch (vertical video feed)        |
-| LinkedIn       | Short-form video, Video tab        |
-| Pinterest      | Watch, Idea Pins                   |
-| Twitch         | Clips                              |
+## Supported platforms
 
-ShortBlock currently supports 10 major platforms on Chromium browsers, with strongest coverage on public feeds and common navigation paths.
+| Platform    | What gets blocked                |
+|-------------|----------------------------------|
+| YouTube     | Shorts                           |
+| Instagram   | Reels                            |
+| Facebook    | Reels, Watch                     |
+| TikTok      | The whole site                   |
+| Twitter / X | Immersive video viewer           |
+| Snapchat    | Spotlight, Discover              |
+| Reddit      | Watch (vertical video feed)      |
+| LinkedIn    | Short-form video, Video tab      |
+| Pinterest   | Watch, Idea Pins                 |
+| Twitch      | Clips                            |
 
-## 📦 Install or Reload (Chromium)
+## Install
 
-1. Clone or download this repository.
-2. Open your browser extensions page:
-   - Chrome: **`chrome://extensions/`**
-   - Edge: **`edge://extensions/`**
-   - Brave: **`brave://extensions/`**
-   - Opera: **`opera://extensions/`**
-   - Vivaldi: **`vivaldi://extensions/`**
-3. Enable **Developer mode** (toggle in the top-right corner).
-4. Click **Load unpacked** and select the `shortblock-extension` folder.
-5. The 🛡️ ShortBlock icon will appear in your browser toolbar.
-6. After code or selector updates, click **Reload** on the ShortBlock card, then refresh open social tabs.
+### From source (all Chromium browsers)
 
-## 🚀 How to Use
+1. Download or clone this repo:
+   ```
+   git clone https://github.com/Godzilla675/shortblock-extension.git
+   ```
+2. Open your browser's extensions page:
+   - Chrome: `chrome://extensions`
+   - Edge: `edge://extensions`
+   - Brave: `brave://extensions`
+   - Opera: `opera://extensions`
+   - Vivaldi: `vivaldi://extensions`
+3. Turn on **Developer mode** (top-right toggle).
+4. Click **Load unpacked** and select the `shortblock-extension` folder you just downloaded.
+5. Pin the ShortBlock icon in your toolbar and you're good to go.
 
-1. Click the **ShortBlock** icon in the toolbar to open the popup.
-2. Each supported platform has a **toggle switch** — turn blocking on or off per platform.
-3. Use **Block All** to enable blocking on every platform at once.
-4. Use **Unblock All** to disable all blocking.
-5. The **badge counter** on the icon shows how many elements have been blocked on the current tab.
-6. Per-platform blocked counts are displayed in the popup.
-7. In **Focus Mode**, enter a duration (1–180 minutes) and click **Start** to begin the timer lock.
-8. While the timer is active, platform toggles and **Block All / Unblock All** stay locked on.
-9. When the timer expires, the lock auto-clears and controls are enabled again.
+### Updating
 
-## ⚠️ Known Limitations (Expected)
+If you pull new changes or edit the code yourself, go back to the extensions page, hit **Reload** on the ShortBlock card, then refresh any social media tabs you have open.
 
-- Social platforms change DOM structure often; selectors can temporarily miss or overmatch content until updated.
-- Logged-in, logged-out, and A/B-tested layouts can behave differently, so blocking coverage may vary by account or region.
-- ShortBlock hides elements locally in your browser; it does not change your account settings or platform recommendations.
+## How to use
 
-## 🛠️ Troubleshooting
+Click the ShortBlock icon in your toolbar. You'll see a toggle for each platform — flip them on or off as you like. There's also a Block All / Unblock All button if you want to go nuclear.
 
-- **Overblocking on one site**: open the popup and disable that platform (or click **Unblock All**), then refresh the tab.
-- **Stale extension cache/old behavior**: open the extensions page, click **Reload** for ShortBlock, then hard refresh the tab (`Ctrl+Shift+R`).
-- **YouTube recommendations still hidden after reload**: if the extension was stale before you reloaded it, hard refresh YouTube one more time (`Ctrl+Shift+R`) or open a new Home tab so updated selectors apply.
-- **Settings seem stuck**: toggle the platform off/on once, then reload the page to force a fresh content-script run.
+The badge on the icon shows how many elements have been blocked on your current tab.
 
-## 📸 Screenshots
+For Focus Mode, set a timer and hit Start. While it's running, all blocking stays locked on and you can't disable it. When the timer ends, controls unlock automatically.
 
-<!-- Add screenshots here -->
-<!-- ![Popup UI](screenshots/popup.png) -->
-<!-- ![Blocked Overlay](screenshots/overlay.png) -->
+## Known limitations
 
-## 🔧 Technical Details
+- Social media sites change their layouts all the time. Selectors might temporarily miss some content or hide too much until they're updated.
+- Different accounts, regions, and A/B tests can show different layouts, so coverage isn't always 100%.
+- This only hides content in your browser — it doesn't change your account settings or recommendations.
 
-- **Manifest Version 3** — uses a service worker for background tasks (no persistent background page).
-- **MutationObserver** — watches for DOM changes with a 200ms debounce to catch dynamically loaded content without impacting performance.
-- **SPA Navigation Hooks** — intercepts `history.pushState`, `history.replaceState`, and `popstate` events for client-side routing detection.
-- **CSS-based hiding** — uses opacity/max-height transitions for smooth collapse animations instead of abrupt `display: none`.
-- **chrome.storage.sync** — persists settings and blocked counts across browser sessions and synced devices.
-- **Content Security** — wrapped in an IIFE to prevent global namespace pollution; all error paths handled gracefully.
+## Troubleshooting
 
-### Architecture
+- **Hiding too much on a site?** Open the popup, toggle that platform off, and refresh the page.
+- **Extension acting stale?** Go to the extensions page, click Reload on ShortBlock, then hard refresh the tab (Ctrl+Shift+R).
+- **Settings feel stuck?** Toggle the platform off and back on, then reload the page.
+
+## Technical stuff
+
+Built on Manifest V3 with a service worker background script. Uses MutationObserver (200ms debounce) to catch dynamically loaded content, hooks into `pushState`/`replaceState`/`popstate` for SPA navigation, and uses CSS transitions to fade elements out smoothly instead of just yanking them from the page. Settings sync across devices via `chrome.storage.sync`.
+
+Requires Chrome/Edge 105+ (or equivalent Chromium browser) for CSS `:has()` support.
+
+### Project structure
 
 ```
 shortblock-extension/
-├── manifest.json              # MV3 manifest
-├── background.js              # Service worker (badge, messaging, install)
+├── manifest.json          # Extension manifest (MV3)
+├── background.js          # Service worker
 ├── content/
-│   ├── blocker.js             # Core blocking engine (platform detection,
-│   │                          #   DOM scanning, overlay, MutationObserver)
-│   ├── styles.css             # Hidden-element & overlay styles
-│   └── platforms/             # Per-platform selector research
-│       ├── youtube.js
-│       ├── instagram.js
-│       ├── facebook.js
-│       ├── tiktok.js
-│       ├── twitter.js
-│       ├── snapchat.js
-│       ├── reddit.js
-│       ├── linkedin.js
-│       ├── pinterest.js
-│       └── twitch.js
+│   ├── blocker.js         # Core blocking engine
+│   ├── styles.css         # Styles for hidden elements and overlays
+│   └── platforms/         # Per-platform selector definitions
 ├── popup/
-│   ├── popup.html             # Popup UI
-│   ├── popup.js               # Popup logic (toggles, stats, messaging)
-│   └── popup.css              # Popup styles
+│   ├── popup.html
+│   ├── popup.js
+│   └── popup.css
 ├── icons/
-│   ├── icon16.png
-│   ├── icon48.png
-│   └── icon128.png
 └── tests/
-    ├── run-tests.js           # Test runner
-    ├── test-blocker-logic.js  # Blocker unit tests
-    ├── test-selectors.js      # Selector validation tests
-    ├── test-background.js     # Background script tests
-    ├── test-storage.js        # Storage integration tests
-    ├── test-integration.js    # End-to-end tests
-    └── test-helpers.js        # Test utilities
 ```
 
-### Browser Compatibility
+## Contributing
 
-Requires **Chrome/Edge 105+** (or equivalent Chromium-based browser) due to CSS `:has()` selector usage. Compatible with:
+1. Fork the repo
+2. Make a branch: `git checkout -b my-thing`
+3. Make your changes, run `cd tests && node run-tests.js`
+4. Open a PR
 
-- Google Chrome 105+
-- Microsoft Edge 105+
-- Brave 1.45+
-- Opera 91+
-- Vivaldi 5.5+
+Platform selectors live in `content/blocker.js` under `PLATFORM_CONFIGS`. The files in `content/platforms/` document the research behind each set of selectors.
 
-## ✅ Release Checklist (Pre-Publish)
-
-- [ ] Extension loads without errors in Chrome plus at least one other Chromium browser.
-- [ ] Per-platform toggles and **Block All / Unblock All** work and persist after browser restart.
-- [ ] Direct short-form URLs (example: `youtube.com/shorts/...`) show the block overlay.
-- [ ] Quick smoke check completed on all supported platforms.
-- [ ] `cd tests && node run-tests.js` passes.
-- [ ] `manifest.json` version and icons are correct before packaging/publish.
-
-## 🤝 Contributing
-
-Contributions are welcome! To get started:
-
-1. Fork the repository.
-2. Create a feature branch: `git checkout -b feature/my-feature`
-3. Make your changes and run the tests: `cd tests && node run-tests.js`
-4. Commit your changes: `git commit -m "Add my feature"`
-5. Push to your fork: `git push origin feature/my-feature`
-6. Open a Pull Request.
-
-### Development Tips
-
-- Platform selectors are defined in `content/blocker.js` inside `PLATFORM_CONFIGS`. Reference files in `content/platforms/` document the research behind each selector.
-- The MutationObserver debounce is set to 200ms — adjust in `DEBOUNCE_MS` if needed.
-- Test with `cd tests && node run-tests.js` to verify changes.
-
-## 📄 License
+## License
 
 MIT
