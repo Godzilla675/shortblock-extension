@@ -70,9 +70,36 @@ For Focus Mode, set a timer and hit Start. While it's running, all blocking stay
 - **Extension acting stale?** Go to the extensions page, click Reload on ShortBlock, then hard refresh the tab (Ctrl+Shift+R).
 - **Settings feel stuck?** Toggle the platform off and back on, then reload the page.
 
+## How it works
+
+```mermaid
+flowchart TD
+    A[Browser loads a social media page] --> B[Content script injected]
+    B --> C{Which platform?}
+    C --> D[Load platform-specific selectors]
+    D --> E[Scan DOM for short-form content]
+    E --> F{Found anything?}
+    F -- Yes --> G[Fade out & hide elements]
+    G --> H[Update blocked count]
+    H --> I[Send count to background script]
+    I --> J[Badge updates on extension icon]
+    F -- No --> K[Keep watching]
+
+    L[MutationObserver] -- DOM changes --> E
+    M[SPA navigation hook] -- Route change --> E
+
+    N[User clicks extension icon] --> O[Popup opens]
+    O --> P{Toggle platform on/off}
+    P --> Q[Settings saved to chrome.storage.sync]
+    Q --> R[Content script re-scans page]
+    R --> E
+
+    S[User navigates to shorts URL directly] --> T[Full-page block overlay shown]
+```
+
 ## Technical stuff
 
-Built on Manifest V3 with a service worker background script. Uses MutationObserver (200ms debounce) to catch dynamically loaded content, hooks into `pushState`/`replaceState`/`popstate` for SPA navigation, and uses CSS transitions to fade elements out smoothly instead of just yanking them from the page. Settings sync across devices via `chrome.storage.sync`.
+Built on Manifest V3 with a service worker background script.Uses MutationObserver (200ms debounce) to catch dynamically loaded content, hooks into `pushState`/`replaceState`/`popstate` for SPA navigation, and uses CSS transitions to fade elements out smoothly instead of just yanking them from the page. Settings sync across devices via `chrome.storage.sync`.
 
 Requires Chrome/Edge 105+ (or equivalent Chromium browser) for CSS `:has()` support.
 
